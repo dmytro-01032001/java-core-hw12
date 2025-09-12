@@ -10,10 +10,9 @@ public class App
 {
     static void testTask2(){
         try {
-            Task2.main(15);
+            Task2.fizzAndBuzz(15);
         } catch (InterruptedException | ExecutionException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
     public static void main( String[] args )
