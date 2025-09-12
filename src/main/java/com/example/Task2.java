@@ -6,6 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.ThreadPoolExecutor;
 
 public class Task2 {
     static ConcurrentLinkedQueue<String> queue = new ConcurrentLinkedQueue<>();
@@ -44,7 +45,7 @@ public class Task2 {
     static void fizzAndBuzz(int n) throws InterruptedException, ExecutionException{
         Task2.n = n;
 
-        ExecutorService exec = Executors.newSingleThreadExecutor(runnable -> new Thread(runnable));
+        ThreadPoolExecutor exec = (ThreadPoolExecutor) Executors.newFixedThreadPool(3);
 
         Thread threadD = new Thread(() -> number());
 
